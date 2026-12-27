@@ -53,6 +53,11 @@ func (p *JSONPrinter) Write(r []interface{}) {
 // Prefer use of json encode then indent over marshalIndent to prevent HTML escaping,
 // which causes invalid URLs to be printed.
 func (p *JSONPrinter) WriteWithTemplate(r []map[string]interface{}, t []TemplateItem) {
+	// An empty list should still be a JSON array, even when no rows were appended.
+	if r == nil {
+		r = []map[string]interface{}{}
+	}
+
 	encBuffer := &bytes.Buffer{}
 	encoder := json.NewEncoder(encBuffer)
 	encoder.SetEscapeHTML(false)
